@@ -278,4 +278,65 @@ legend { margin-bottom: 10px; font-weight: 800; }
   .edit-dialog form { padding: 18px; }
   .dialog-actions { position: sticky; bottom: 0; }
   .dialog-actions .btn { flex: 1; }
+
+  /* =========================================
+   CORREÇÃO DO CALENDÁRIO NO CELULAR
+   ========================================= */
+
+.month-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.month-grid .day {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.month-grid .day-status,
+.month-grid .day-detail {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
+}
+
+/* Ajustes exclusivos para celular */
+
+@media screen and (max-width: 600px) {
+
+  .month-grid {
+    gap: 4px;
+  }
+
+  .month-grid .day {
+    padding: 5px 3px;
+    min-width: 0;
+  }
+
+  .month-grid .day-number {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .month-grid .day-status {
+    font-size: clamp(8px, 1.8vw, 11px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .month-grid .day-detail {
+    font-size: 10px;
+    line-height: 1.3;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+  }
+
+}
 }
