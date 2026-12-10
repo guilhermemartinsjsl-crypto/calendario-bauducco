@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Calendário de idas à Bauducco — dias previstos, confirmados e cancelados." />
+  <title>Calendário de idas à Bauducco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">TRANSPORTE • DEZ/2026 — JAN/2027</p>
+        <h1>Calendário de idas à Bauducco</h1>
+        <p class="hero-copy">Saída às <strong>6h20</strong> • Retorno até <strong>18h</strong> • R$ 20 por trecho</p>
+      </div>
+      <div class="live-pill" aria-live="polite"><span class="live-dot"></span><span id="syncText">Carregando calendário…</span></div>
+    </header>
+
+    <section id="adminBar" class="admin-bar hidden" aria-label="Área administrativa">
+      <div>
+        <strong id="adminTitle">Modo administrador</strong>
+        <span id="adminMessage">Entre com sua conta para editar.</span>
+      </div>
+      <div class="admin-actions">
+        <button id="loginBtn" class="btn btn-primary" type="button">Entrar para editar</button>
+        <button id="logoutBtn" class="btn btn-secondary hidden" type="button">Sair</button>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Resumo financeiro">
+      <article class="metric-card">
+        <span>Dias previstos</span>
+        <strong id="plannedCount">0</strong>
+      </article>
+      <article class="metric-card metric-confirmed">
+        <span>Dias confirmados</span>
+        <strong id="confirmedCount">0</strong>
+      </article>
+      <article class="metric-card">
+        <span>Valor previsto</span>
+        <strong id="plannedValue">R$ 0</strong>
+      </article>
+      <article class="metric-card metric-money">
+        <span>Valor confirmado</span>
+        <strong id="confirmedValue">R$ 0</strong>
+      </article>
+    </section>
+
+    <section class="legend" aria-label="Legenda">
+      <span><i class="legend-dot planned"></i>Previsto</span>
+      <span><i class="legend-dot confirmed"></i>Confirmado</span>
+      <span><i class="legend-dot cancelled"></i>Cancelado</span>
+      <span><i class="legend-dot saturday"></i>Sábado sem edição</span>
+    </section>
+
+    <section id="calendarRoot" class="calendar-list" aria-label="Calendários de dezembro de 2026 e janeiro de 2027"></section>
+
+    <section class="status-summary" aria-label="Resumo por status">
+      <article class="summary-column">
+        <div class="summary-heading"><span>Previstos</span><strong id="plannedSummaryCount">0</strong></div>
+        <div id="plannedList" class="date-list"></div>
+      </article>
+      <article class="summary-column summary-featured">
+        <div class="summary-heading"><span>Confirmados</span><strong id="confirmedSummaryCount">0</strong></div>
+        <div id="confirmedList" class="date-list"></div>
+      </article>
+      <article class="summary-column">
+        <div class="summary-heading"><span>Cancelados</span><strong id="cancelledSummaryCount">0</strong></div>
+        <div id="cancelledList" class="date-list"></div>
+      </article>
+    </section>
+
+    <footer>
+      <p>Os valores confirmados consideram apenas os trechos realizados: R$ 20 ida + R$ 20 volta.</p>
+    </footer>
+  </main>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form id="editForm" method="dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">EDITAR DIA</p>
+          <h2 id="dialogDate">Data</h2>
+        </div>
+        <button id="closeDialogBtn" class="icon-btn" type="button" aria-label="Fechar">×</button>
+      </div>
+
+      <fieldset>
+        <legend>Status</legend>
+        <label class="option"><input type="radio" name="status" value="previsto" /> <span>Previsto</span></label>
+        <label class="option"><input type="radio" name="status" value="confirmado" /> <span>Confirmado</span></label>
+        <label class="option"><input type="radio" name="status" value="cancelado" /> <span>Cancelado</span></label>
+        <label class="option"><input type="radio" name="status" value="none" /> <span>Sem marcação</span></label>
+      </fieldset>
+
+      <fieldset id="tripFields" class="trip-fields hidden">
+        <legend>Trechos realizados</legend>
+        <label class="option option-trip"><input id="idaInput" type="checkbox" /> <span>Ida — R$ 20</span></label>
+        <label class="option option-trip"><input id="voltaInput" type="checkbox" /> <span>Volta — R$ 20</span></label>
+        <p class="field-help">O valor confirmado será calculado somente pelos trechos selecionados.</p>
+      </fieldset>
+
+      <p id="formError" class="form-error hidden" role="alert"></p>
+      <div class="dialog-actions">
+        <button id="cancelDialogBtn" class="btn btn-secondary" type="button">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Salvar alteração</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

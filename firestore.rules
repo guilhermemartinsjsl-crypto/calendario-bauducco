@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /calendars/public {
+      // Rhuan e qualquer pessoa com o link podem somente visualizar.
+      allow read: if true;
+
+      // Somente a conta do Guilherme pode criar ou alterar o calendário.
+      // TROQUE o e-mail abaixo antes de publicar as regras.
+      allow create, update: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == "SEU_EMAIL_GMAIL";
+
+      allow delete: if false;
+    }
+
+    // Bloqueia qualquer outro documento do banco.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
