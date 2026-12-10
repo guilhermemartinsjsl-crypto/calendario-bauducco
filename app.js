@@ -395,17 +395,38 @@ async function startFirebase() {
 }
 
 async function login() {
-  if (!state.auth || !state.firebaseApi) return;
+  if (!state.auth || !state.firebaseApi) {
+    alert("A autenticação ainda não está disponível.");
+    return;
+  }
+
   const provider = new state.firebaseApi.GoogleAuthProvider();
+
   try {
-    if (window.matchMedia("(max-width: 700px)").matches) {
-      await state.firebaseApi.signInWithRedirect(state.auth, provider);
-    } else {
-      await state.firebaseApi.signInWithPopup(state.auth, provider);
-    }
+    await state.firebaseApi.signInWithPopup(
+      state.auth,
+      provider
+    );
+
   } catch (error) {
-    console.error(error);
-    alert("Não foi possível entrar. Confira se o domínio do GitHub Pages está autorizado no Firebase.");
+    console.error("Erro na autenticação:", error);
+
+    if (error.code === "auth/popup-closed-by-user") {
+      return;
+    }
+
+    if (error.code === "auth/popup-blocked") {
+      alert(
+        "O navegador bloqueou a janela de login. " +
+        "Permita pop-ups para este site e tente novamente."
+      );
+      return;
+    }
+
+    alert(
+      "Não foi possível entrar como administrador. " +
+      "Erro: " + (error.code || error.message)
+    );
   }
 }
 
